@@ -1,11 +1,7 @@
-
 name: GitHub Task - ${{ github.actor }}
 
 on:
   pull_request:
-
-env:
-  GITHUB_ACTIONS: ${{ github.actions }}
 
 jobs:
   github-task-job:
@@ -13,7 +9,7 @@ jobs:
 
     steps:
       - name: Display GITHUB_ACTIONS
-        run: echo "GITHUB_ACTIONS=${GITHUB_ACTIONS}"
+        run: echo "GITHUB_ACTIONS=$GITHUB_ACTIONS"
 
       - name: Display branch and repository
         run: |
@@ -22,4 +18,3 @@ jobs:
 
       - name: Display triggering event
         run: echo "Event: ${{ github.event_name }}"
-# Test pull request workflow
