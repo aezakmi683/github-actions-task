@@ -1,19 +1,20 @@
-
-name: GitHub Task - ${{ github.actor }}
+name: GitHub Task
 
 on:
   pull_request:
 
 env:
-  GITHUB_ACTIONS: ${{ github.actions }}
+  TASK_GITHUB_ACTIONS: "true"
 
 jobs:
   github-task-job:
+    name: GitHub task by ${{ github.actor }}
     runs-on: ubuntu-latest
 
     steps:
       - name: Display GITHUB_ACTIONS
-        run: echo "GITHUB_ACTIONS=${GITHUB_ACTIONS}"
+        run: |
+          echo "GITHUB_ACTIONS=$GITHUB_ACTIONS"
 
       - name: Display branch and repository
         run: |
@@ -21,4 +22,5 @@ jobs:
           echo "Repository: ${{ github.repository }}"
 
       - name: Display triggering event
-        run: echo "Event: ${{ github.event_name }}"
+        run: |
+          echo "Event: ${{ github.event_name }}"
