@@ -1,0 +1,24 @@
+
+name: GitHub Task - ${{ github.actor }}
+
+on:
+  pull_request:
+
+env:
+  GITHUB_ACTIONS: ${{ github.actions }}
+
+jobs:
+  github-task-job:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Display GITHUB_ACTIONS
+        run: echo "GITHUB_ACTIONS=${GITHUB_ACTIONS}"
+
+      - name: Display branch and repository
+        run: |
+          echo "Branch: ${{ github.head_ref }}"
+          echo "Repository: ${{ github.repository }}"
+
+      - name: Display triggering event
+        run: echo "Event: ${{ github.event_name }}"
