@@ -1,13 +1,14 @@
-name: GitHub Task - ${{ github.actor }}
+name: GitHub Task
 
 on:
   pull_request:
 
 env:
-  TASK_GITHUB_ACTIONS: ${{ github.actions }}
+  TASK_GITHUB_ACTIONS: "true"
 
 jobs:
   github-task-job:
+    name: GitHub task by ${{ github.actor }}
     runs-on: ubuntu-latest
 
     steps:
