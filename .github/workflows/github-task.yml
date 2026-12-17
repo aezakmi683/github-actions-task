@@ -22,3 +22,4 @@ jobs:
 
       - name: Display triggering event
         run: echo "Event: ${{ github.event_name }}"
+# Test pull request workflow
